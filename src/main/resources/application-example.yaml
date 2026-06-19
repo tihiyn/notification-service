@@ -1,6 +1,8 @@
 spring:
   application:
     name: notification-service
+  main:
+    keep-alive: true
   datasource:
     url:
     driver-class-name: org.postgresql.Driver
