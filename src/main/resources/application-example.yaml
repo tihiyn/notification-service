@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url:
+    driver-class-name: org.postgresql.Driver
+    username:
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers:
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.example.notificationservice.dto.Notification
+        spring.json.trusted.packages: "*"
+
+bot:
+  token:
+  username:
+  creator-id:
