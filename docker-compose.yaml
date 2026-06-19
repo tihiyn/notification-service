@@ -1,0 +1,19 @@
+services:
+  notification-service:
+    image: notification-service
+    build:
+      context: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://bot_db:5432/${DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    expose:
+      - "8092"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
+    name: app_network
